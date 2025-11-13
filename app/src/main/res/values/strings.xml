@@ -1,0 +1,10 @@
+<resources>
+    <string name="app_name">Searching4hope</string>
+    <string name="app_title">Digital Wellbeing Monitor</string>
+    <string name="phone_number_label">Accountability Partner Email:</string>
+    <string name="phone_number_hint">Enter email address</string>
+    <string name="setup_permissions_button">Setup Permissions</string>
+    <string name="instructions_text">This app monitors browser searches for sensitive keywords and alerts your accountability partner.</string>
+    <string name="accessibility_service_label">Searching4hope</string>
+    <string name="accessibility_service_description">This service monitors text input in browsers to detect harmful search queries and alert an accountability partner.</string>
+</resources>
