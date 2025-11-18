@@ -31,8 +31,16 @@
         android:layout_height="wrap_content"
         android:hint="@string/phone_number_hint"
         android:inputType="textEmailAddress"
-        android:layout_marginBottom="24dp"
+        android:layout_marginBottom="8dp"
         android:padding="12dp" />
+
+    <Button
+        android:id="@+id/buttonSaveEmail"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Save Email"
+        android:textSize="14sp"
+        android:layout_marginBottom="24dp" />
 
     <TextView
         android:layout_width="wrap_content"

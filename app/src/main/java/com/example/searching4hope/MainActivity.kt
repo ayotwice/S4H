@@ -19,6 +19,7 @@ class MainActivity : AppCompatActivity() {
     }
 
     private lateinit var editTextEmail: EditText
+    private lateinit var buttonSaveEmail: Button
     private lateinit var buttonSetupPermissions: Button
     private lateinit var buttonUsageStats: Button
     private lateinit var buttonAccessibility: Button
@@ -36,6 +37,7 @@ class MainActivity : AppCompatActivity() {
 
     private fun initializeViews() {
         editTextEmail = findViewById(R.id.editTextPhoneNumber)
+        buttonSaveEmail = findViewById(R.id.buttonSaveEmail)
         buttonSetupPermissions = findViewById(R.id.buttonSetupPermissions)
         buttonUsageStats = findViewById(R.id.buttonUsageStats)
         buttonAccessibility = findViewById(R.id.buttonAccessibility)
@@ -50,8 +52,11 @@ class MainActivity : AppCompatActivity() {
     }
 
     private fun setupClickListeners() {
-        buttonSetupPermissions.setOnClickListener {
+        buttonSaveEmail.setOnClickListener {
             saveEmail()
+        }
+        
+        buttonSetupPermissions.setOnClickListener {
             requestAllPermissions()
         }
         
@@ -76,7 +81,17 @@ class MainActivity : AppCompatActivity() {
             .putString(EMAIL_KEY, email)
             .apply()
 
-        Toast.makeText(this, "Email saved", Toast.LENGTH_SHORT).show()
+        Toast.makeText(this, "Email saved: $email", Toast.LENGTH_SHORT).show()
+    }
+    
+    private fun saveEmailSilently() {
+        val email = editTextEmail.text.toString().trim()
+        if (email.isNotEmpty()) {
+            val sharedPrefs = getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
+            sharedPrefs.edit()
+                .putString(EMAIL_KEY, email)
+                .apply()
+        }
     }
 
     private fun requestAllPermissions() {
